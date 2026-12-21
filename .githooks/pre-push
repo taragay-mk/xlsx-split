@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "[pre-push] 1/4 uv sync --locked"
+uv sync --locked
+
+echo "[pre-push] 2/4 uv run ruff check ."
+uv run ruff check .
+
+echo "[pre-push] 3/4 uv run ruff format --check ."
+uv run ruff format --check .
+
+echo "[pre-push] 4/4 uv run pytest"
+uv run pytest
+
+echo "[pre-push] All checks passed."
